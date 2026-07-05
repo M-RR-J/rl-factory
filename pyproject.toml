@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-factory"
+version = "0.1.0"
+description = "A lean, environment-agnostic RL training engine: a shared Trainer over pluggable on/off-policy strategies, with an open model registry."
+requires-python = ">=3.12"
+# The engine needs only tensors + arrays; environments and models are supplied by the consumer.
+# numpy pinned <2 for ABI compatibility with torch 2.2.x (see rl-training's requirements notes).
+dependencies = [
+    "numpy>=1.26,<2",
+    "torch>=2.2,<2.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["rl_factory*"]
